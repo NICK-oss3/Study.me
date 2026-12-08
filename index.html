@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <meta name="description" content="Ruang belajar pribadi untuk mengatur materi, catatan, dan waktu fokus.">
+    <title>Ruang Belajar — Personal Learning Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" id="home-link" aria-label="Ruang Belajar, ke dashboard">
+        <span class="brand-mark" aria-hidden="true">r.</span>
+        <span>ruang<span class="brand-light">belajar</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="header-note">pelan-pelan, yang penting jalan</span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">◐</button>
+        <button class="button button-quiet" id="settings-open" type="button" aria-label="Pengaturan"><span aria-hidden="true">⚙</span><span class="settings-label">Pengaturan</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view dashboard-view" id="dashboard-view" aria-labelledby="dashboard-title">
+        <div class="dashboard-wrap">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow" id="today-label">RUANG KECIL BUAT BERTUMBUH</p>
+              <h1 id="dashboard-title">Halo, selamat datang <span class="wave" aria-hidden="true">✳</span></h1>
+              <p class="welcome-copy">Belajar nggak harus buru-buru. Mau lanjut dari mana hari ini?</p>
+            </div>
+            <button class="button button-primary" id="add-project-open" type="button"><span aria-hidden="true">＋</span> Tambah tempat belajar</button>
+          </section>
+
+          <section class="continue-section" aria-labelledby="continue-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">SEDIKIT DEMI SEDIKIT</p>
+                <h2 id="continue-title">Lanjutin yang tadi</h2>
+              </div>
+              <button class="text-button" id="open-palette" type="button">Cari cepat <kbd>Ctrl K</kbd></button>
+            </div>
+            <div class="continue-grid" id="continue-grid"></div>
+          </section>
+
+          <section class="catalog-section" aria-labelledby="catalog-title">
+            <div class="catalog-heading">
+              <div>
+                <p class="eyebrow">SEMUA ADA DI SINI</p>
+                <h2 id="catalog-title">Tempat belajar kamu</h2>
+              </div>
+              <div class="catalog-tools">
+                <label class="search-box">
+                  <span aria-hidden="true">⌕</span>
+                  <span class="sr-only">Cari tempat belajar</span>
+                  <input id="project-search" type="search" placeholder="Cari sesuatu..." autocomplete="off">
+                  <kbd>/</kbd>
+                </label>
+                <div class="view-toggle" role="group" aria-label="Tampilan katalog">
+                  <button class="view-toggle-button is-selected" id="grid-view-toggle" type="button" aria-label="Tampilan grid" title="Grid">▦</button>
+                  <button class="view-toggle-button" id="list-view-toggle" type="button" aria-label="Tampilan ringkas" title="List">☷</button>
+                </div>
+              </div>
+            </div>
+            <div class="filter-row" id="category-filters" aria-label="Filter kategori"></div>
+            <div class="project-grid" id="project-grid"></div>
+            <div class="empty-state hidden" id="empty-state">
+              <span class="empty-icon" aria-hidden="true">✿</span>
+              <h3>Belum ketemu tempatnya</h3>
+              <p>Coba kata kunci lain, atau tambahkan tempat belajar baru.</p>
+            </div>
+          </section>
+
+          <footer class="dashboard-footer"><span>dibuat untuk proses yang nggak harus sempurna</span><span id="today-minutes"></span></footer>
+        </div>
+      </section>
+
+      <section class="view workspace-view hidden" id="workspace-view" aria-label="Workspace belajar">
+        <div class="workspace-topbar">
+          <button class="button button-quiet back-button" id="back-to-dashboard" type="button"><span aria-hidden="true">←</span> Dashboard</button>
+          <div class="workspace-project">
+            <span class="workspace-dot"></span>
+            <span id="workspace-project-title">Tempat belajar</span>
+          </div>
+          <div class="workspace-actions">
+            <div class="timer-widget" aria-label="Focus timer">
+              <span class="timer-icon" aria-hidden="true">◷</span>
+              <output id="timer-display" aria-live="polite">25:00</output>
+              <button class="timer-control" id="timer-toggle" type="button">Mulai</button>
+              <button class="timer-control timer-finish" id="timer-finish" type="button" title="Selesaikan dan catat sesi">Selesai</button>
+            </div>
+            <button class="button button-quiet" id="open-external" type="button">↗ <span class="external-label">Buka di Tab Baru</span></button>
+            <button class="icon-button drawer-toggle" id="drawer-toggle" type="button" aria-label="Tutup panel kanan" title="Tutup panel">☷</button>
+          </div>
+        </div>
+        <div class="workspace-content" id="workspace-content">
+          <div class="iframe-wrap">
+            <div class="iframe-help hidden" id="iframe-help">
+              <button class="icon-button iframe-help-dismiss" id="iframe-help-dismiss" type="button" aria-label="Tutup pesan bantuan">×</button>
+              <span class="help-icon" aria-hidden="true">↗</span>
+              <div><h2>Halaman ini nggak tampil?</h2><p>Beberapa website membatasi iframe. Catatan dan timer tetap aman—coba buka di tab baru.</p></div>
+              <button class="button button-primary" id="iframe-open-link" type="button">Buka website di tab baru</button>
+            </div>
+            <iframe id="learning-frame" title="Website pembelajaran" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <aside class="right-drawer" id="right-drawer" aria-label="Catatan dan teman belajar">
+            <div class="drawer-heading">
+              <div class="drawer-tabs" role="tablist" aria-label="Panel belajar">
+                <button class="drawer-tab is-active" id="notes-tab" role="tab" aria-selected="true" aria-controls="notes-panel" type="button">Catatan Santai</button>
+                <button class="drawer-tab" id="ai-tab" role="tab" aria-selected="false" aria-controls="ai-panel" type="button">Teman Belajar AI</button>
+              </div>
+              <button class="icon-button drawer-close" id="drawer-close" type="button" aria-label="Tutup panel">×</button>
+            </div>
+            <section class="drawer-panel notes-panel" id="notes-panel" role="tabpanel" aria-labelledby="notes-tab">
+              <p class="panel-hint">Tulis poin penting atau hal yang mau kamu ingat.</p>
+              <textarea id="project-notes" placeholder="Catatan kecil kamu di sini..." aria-label="Catatan santai"></textarea>
+              <div class="notes-footer"><span id="notes-save-status">Tersimpan otomatis</span><span id="notes-count">0 kata</span></div>
+            </section>
+            <section class="drawer-panel ai-panel hidden" id="ai-panel" role="tabpanel" aria-labelledby="ai-tab">
+              <div class="ai-intro"><span class="ai-avatar" aria-hidden="true">✳</span><div><strong>Teman Belajar AI</strong><small>Temani kamu memahami materi</small></div></div>
+              <div class="quick-prompts">
+                <button type="button" data-prompt="Ringkas catatan saya menjadi poin-poin penting.">Ringkas catatan</button>
+                <button type="button" data-prompt="Buat kuis singkat dari materi dan catatan saya.">Buat kuis singkat</button>
+                <button type="button" data-prompt="Jelaskan materi ini dengan bahasa yang lebih sederhana.">Jelaskan lebih sederhana</button>
+                <button type="button" data-prompt="Ajukan beberapa pertanyaan untuk mengecek pemahaman saya.">Cek pemahaman</button>
+              </div>
+              <div class="chat-messages" id="chat-messages" aria-live="polite">
+                <div class="chat-welcome">Tanya apa saja tentang yang sedang kamu pelajari. Aku akan ikut membawa konteks proyek dan catatanmu.</div>
+              </div>
+              <form class="chat-form" id="chat-form">
+                <label class="sr-only" for="chat-input">Pesan untuk teman belajar AI</label>
+                <textarea id="chat-input" rows="2" placeholder="Tulis pertanyaan..." required></textarea>
+                <button class="send-button" type="submit" aria-label="Kirim pesan">↑</button>
+              </form>
+              <p class="ai-disclaimer">Perlu API key di Pengaturan. Pesan dikirim ke penyedia AI pilihanmu.</p>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="project-modal" role="presentation">
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+        <div class="modal-heading"><div><p class="eyebrow">SEDIAKAN TEMPATNYA</p><h2 id="project-modal-title">Tambah tempat belajar</h2></div><button class="icon-button modal-close" type="button" data-close-modal aria-label="Tutup">×</button></div>
+        <form id="project-form" class="modal-form">
+          <input type="hidden" id="project-id">
+          <label>Nama tempat belajar<input id="project-title" name="title" maxlength="70" required placeholder="Contoh: Kursus JavaScript"></label>
+          <label>URL atau path website<input id="project-url" name="url" required placeholder="https://... atau ./materi/index.html"><small>Alamat lokal seperti ./materi/index.html juga bisa.</small></label>
+          <div class="form-row">
+            <label>Kategori<input id="project-category" name="category" maxlength="30" list="category-options" required placeholder="Contoh: Coding"><datalist id="category-options"></datalist></label>
+            <label>Status<select id="project-status" name="status"><option value="in-progress">Lagi dijalanin</option><option value="to-review">Perlu diulang</option><option value="done">Udah beres</option></select></label>
+          </div>
+          <div class="form-row">
+            <label>Progres <span class="range-value" id="progress-value">0%</span><input id="project-progress" type="range" min="0" max="100" step="5" value="0"></label>
+            <label>Jadwal review<input id="project-review" type="date"></label>
+          </div>
+          <label>Deskripsi singkat<textarea id="project-description" rows="2" maxlength="180" placeholder="Apa yang mau kamu pelajari di sini?"></textarea></label>
+          <label>Catatan<textarea id="project-note" rows="2" placeholder="Catatan awal, boleh dikosongkan"></textarea></label>
+          <label class="checkbox-label"><input id="project-pinned" type="checkbox"> Sematkan di “Lanjutin yang tadi”</label>
+          <div class="modal-actions"><button class="button button-quiet danger-text hidden" id="project-delete" type="button">Hapus tempat</button><span class="action-spacer"></span><button class="button button-quiet" type="button" data-close-modal>Batal</button><button class="button button-primary" type="submit">Simpan</button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="settings-modal" role="presentation">
+      <section class="modal-card settings-modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="modal-heading"><div><p class="eyebrow">BIAR MAKIN NYAMAN</p><h2 id="settings-title">Pengaturan</h2></div><button class="icon-button modal-close" type="button" data-close-modal aria-label="Tutup">×</button></div>
+        <form id="settings-form" class="modal-form">
+          <div class="settings-section"><h3>Tampilan</h3><label>Tema<select id="theme-select"><option value="light">Warm light</option><option value="dark">Soft charcoal</option><option value="sepia">Sepia santai</option></select></label></div>
+          <div class="settings-section"><h3>Teman Belajar AI</h3><p class="settings-warning">API key disimpan hanya di localStorage browser ini. Jangan pakai key bersama di perangkat umum. Permintaan AI dikirim langsung ke penyedia yang kamu pilih.</p>
+            <label>Penyedia<select id="ai-provider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI-compatible</option></select></label>
+            <label>API key<input id="ai-key" type="password" autocomplete="off" placeholder="Masukkan API key"></label>
+            <label>Model<input id="ai-model" placeholder="gemini-2.0-flash"></label>
+            <label id="ai-endpoint-label">Endpoint OpenAI-compatible<input id="ai-endpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions"><small>Endpoint harus kompatibel dengan format Chat Completions.</small></label>
+          </div>
+          <div class="settings-section"><h3>Backup data</h3><p>Export semua proyek, catatan, aktivitas, dan pengaturan ke file JSON.</p><div class="backup-actions"><button class="button button-quiet" id="export-data" type="button">↓ Export JSON</button><label class="button button-quiet import-button">↑ Import JSON<input id="import-data" type="file" accept="application/json,.json"></label></div></div>
+          <div class="modal-actions"><span class="action-spacer"></span><button class="button button-quiet" type="button" data-close-modal>Batal</button><button class="button button-primary" type="submit">Simpan pengaturan</button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden palette-backdrop" id="palette-modal" role="presentation">
+      <section class="command-palette" role="dialog" aria-modal="true" aria-label="Cari cepat">
+        <label class="palette-search"><span aria-hidden="true">⌕</span><span class="sr-only">Cari proyek</span><input id="palette-input" type="search" placeholder="Cari tempat belajar..." autocomplete="off"><kbd>ESC</kbd></label>
+        <div class="palette-results" id="palette-results"></div>
+        <div class="palette-footer">Pilih tempat untuk langsung masuk ke ruang belajar</div>
+      </section>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
